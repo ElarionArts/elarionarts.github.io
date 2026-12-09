@@ -19,8 +19,9 @@
 <meta name="robots" content="index, follow">
 <style>
   :root {
+    /* изменено 1.0.2: --accent потребляется только заголовком карточки игры */
     --night: #0b1026; --night-top: #1a2150; --card: #151c3b; --line: #2a3566;
-    --text: #e8ebfa; --dim: #a9b1da; --accent: #ffd54f; --teal: #4dd0e1; --brand: #4dd0e1;
+    --text: #e8ebfa; --dim: #a9b1da; --accent: #ffb347; --teal: #4dd0e1; --brand: #4dd0e1;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -52,7 +53,7 @@
     display: flex; gap: 20px; align-items: center;
     background: var(--card); border: 1px solid rgba(77, 208, 225, .35); border-radius: 20px; padding: 22px;
   }
-  .game-icon { flex: none; width: 84px; height: 84px; border-radius: 20px; }
+  .game-icon { flex: none; display: block; width: 84px; height: 84px; border-radius: 20px; }
   .game h3 { margin: 0 0 4px; font-size: 21px; color: var(--accent); }
   .game h3 a { color: inherit; text-decoration: none; }
   .game h3 a:hover { color: #fff; }
@@ -103,23 +104,8 @@
 
   <h2><span class="ru">Игры</span><span class="en">Games</span></h2>
   <article class="game">
-    <a class="game-icon-link" href="svetlyachki/" aria-hidden="true" tabindex="-1"><svg class="game-icon" viewBox="0 0 108 108" aria-hidden="true">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2150"/><stop offset="1" stop-color="#0b1026"/></linearGradient>
-        <radialGradient id="g" cx="54" cy="54" r="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd54f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd54f" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="108" height="108" fill="url(#bg)"/>
-      <circle cx="54" cy="54" r="38" fill="url(#g)"/>
-      <g fill="#2a3566">
-        <rect x="24.5" y="24.5" width="17" height="17" rx="4"/><rect x="66.5" y="24.5" width="17" height="17" rx="4"/>
-        <rect x="24.5" y="66.5" width="17" height="17" rx="4"/><rect x="66.5" y="66.5" width="17" height="17" rx="4"/>
-      </g>
-      <g fill="#ffd54f">
-        <rect x="45.5" y="24.5" width="17" height="17" rx="4"/><rect x="24.5" y="45.5" width="17" height="17" rx="4"/>
-        <rect x="45.5" y="45.5" width="17" height="17" rx="4"/><rect x="66.5" y="45.5" width="17" height="17" rx="4"/>
-        <rect x="45.5" y="66.5" width="17" height="17" rx="4"/>
-      </g>
-    </svg></a>
+    <!-- иконка 1.0.2: мастер svetlyachki/icon-512.png; src ставит скрипт ниже -->
+    <a class="game-icon-link" href="svetlyachki/" aria-hidden="true" tabindex="-1"><img id="game-icon" class="game-icon" src="" alt=""></a>
     <div>
       <h3><a href="svetlyachki/"><span class="ru">Светлячки: головоломка</span><span class="en">Fireflies: Logic Puzzle</span></a></h3>
       <p>
@@ -154,11 +140,36 @@
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang, true); }); });
     apply(document.documentElement.getAttribute('data-lang') || 'ru', false);
-    // При открытии с диска папка не открывает index.html сама: дописываем его к ссылкам
+
+    // иконка карточки: сначала реальный мастер (корень репо игры), затем assets-вариант,
+    // и только если ничего не найдено — встроенный SVG-аватар
+    var AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152840"/><stop offset=".62" stop-color="#0b1626"/><stop offset="1" stop-color="#050a14"/></linearGradient><radialGradient id="lamp"><stop offset="0" stop-color="#fff4d6"/><stop offset=".45" stop-color="#ffd479"/><stop offset="1" stop-color="#ff8a3d"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" fill="url(#sky)"/><circle cx="404" cy="92" r="40" fill="#e8eef7"/><g fill="#060c18"><path d="M18,318 l24,-104 l24,104 z M60,318 l20,-76 l20,76 z M430,318 l22,-92 l22,92 z M470,318 l20,-70 l20,70 z"/></g><rect y="308" width="512" height="204" fill="#0a1424"/><ellipse cx="238" cy="452" rx="46" ry="60" fill="url(#halo)" opacity=".55"/><g fill="#dfe7f2" opacity=".38"><ellipse cx="150" cy="252" rx="82" ry="34" transform="rotate(-28 150 252)"/><ellipse cx="362" cy="252" rx="82" ry="34" transform="rotate(28 362 252)"/><ellipse cx="170" cy="322" rx="56" ry="26" transform="rotate(-12 170 322)"/><ellipse cx="342" cy="322" rx="56" ry="26" transform="rotate(12 342 322)"/></g><g fill="#f6c9a0"><rect x="264" y="344" width="16" height="48" rx="8" transform="rotate(14 272 368)"/><rect x="288" y="340" width="16" height="46" rx="8" transform="rotate(26 296 362)"/></g><path d="M232,266 q24,-10 48,0 l16,66 q-40,18 -80,0 z" fill="#a05f34"/><circle cx="256" cy="196" r="74" fill="#f6c9a0"/><path d="M180,196 a76,76 0 0,1 152,0 z" fill="#8a8fa8"/><g fill="#8a8fa8"><circle cx="214" cy="196" r="16"/><circle cx="256" cy="192" r="18"/><circle cx="298" cy="196" r="16"/></g><g stroke="#3a3f52" stroke-width="6" fill="none" stroke-linecap="round"><path d="M232,128 C224,104 216,96 210,90"/><path d="M280,128 C288,104 296,96 302,90"/></g><circle cx="208" cy="88" r="11" fill="#3a3f52"/><circle cx="304" cy="88" r="11" fill="#3a3f52"/><ellipse cx="228" cy="210" rx="16" ry="20" fill="#f6f1e7"/><ellipse cx="284" cy="210" rx="16" ry="20" fill="#f6f1e7"/><circle cx="228" cy="210" r="11" fill="#3f8fd6"/><circle cx="284" cy="210" r="11" fill="#3f8fd6"/><circle cx="228" cy="210" r="5" fill="#101418"/><circle cx="284" cy="210" r="5" fill="#101418"/><circle cx="224" cy="205" r="3" fill="#fff"/><circle cx="280" cy="205" r="3" fill="#fff"/><path d="M240,240 q16,14 32,0 q-16,22 -32,0 z" fill="#7a3b34"/><circle cx="222" cy="334" r="78" fill="url(#halo)"/><path d="M204,282 a18,18 0 0,1 36,0" fill="none" stroke="#8a5a28" stroke-width="5" stroke-linecap="round"/><rect x="198" y="280" width="48" height="11" rx="4" fill="#8a5a28"/><path d="M192,306 q0,-14 14,-14 h32 q14,0 14,14 v56 q0,14 -14,14 h-32 q-14,0 -14,-14 z" fill="url(#lamp)"/><ellipse cx="222" cy="334" rx="17" ry="26" fill="#fff4d6" opacity=".85"/><rect x="200" y="376" width="44" height="9" rx="4" fill="#8a5a28"/><g fill="#f6c9a0"><circle cx="212" cy="282" r="9"/><circle cx="242" cy="288" r="9"/></g><g fill="#ffd479"><circle cx="86" cy="120" r="3"/><circle cx="140" cy="70" r="2"/><circle cx="330" cy="60" r="2"/><circle cx="452" cy="180" r="3"/><circle cx="60" cy="380" r="3"/><circle cx="120" cy="440" r="2"/><circle cx="380" cy="420" r="3"/><circle cx="440" cy="470" r="2"/></g></svg>';
+    var icon = document.getElementById('game-icon');
+    icon.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(AVATAR);
+    (function tryPaths(i) {
+      var paths = [
+        'svetlyachki/icon-512.png',        // живой Pages: мастер в корне репо игры
+        '../svetlyachki/icon-512.png',     // локально: sibling-папка
+        'svetlyachki/assets/icon.png',     // вариант после gen_site_assets.ps1
+        '../svetlyachki/assets/icon.png'
+      ];
+      if (i >= paths.length) return;
+      var p = new Image();
+      p.onload = function () { icon.src = paths[i]; };
+      p.onerror = function () { tryPaths(i + 1); };
+      p.src = paths[i];
+    })(0);
+
+    // При открытии с диска папка не открывает index.html сама: дописываем его к ссылкам;
+    // локально сайт игры лежит в sibling-папке, на Pages — по пути svetlyachki/
     if (location.protocol === 'file:') {
-      document.querySelectorAll('a[href$="/"]').forEach(function (a) {
+      document.querySelectorAll('a[href]').forEach(function (a) {
         var h = a.getAttribute('href');
-        if (!/^[a-z]+:/i.test(h)) a.setAttribute('href', h + 'index.html');
+        if (/^[a-z]+:/i.test(h) || h.charAt(0) === '#') return;
+        var target = h;
+        if (h.indexOf('svetlyachki/') === 0) target = '../' + h;
+        if (target.charAt(target.length - 1) === '/') target += 'index.html';
+        if (target !== h) a.setAttribute('href', target);
       });
     }
   })();
